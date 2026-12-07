@@ -160,7 +160,8 @@ cython_debug/
 .idea/
 
 # VS Code
-.vscode/
+.vscode/*
+!.vscode/extensions.json
 
 # macOS
 .DS_Store
