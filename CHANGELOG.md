@@ -2,6 +2,12 @@
 
 This changelog is maintained automatically by [commitizen](https://commitizen-tools.github.io/commitizen/) on version bumps.
 
+## v0.7.2 (2026-12-07)
+
+### Fix
+
+- **deps**: bump filelock and virtualenv for pip-audit advisories
+
 ## v0.7.1 (2026-11-19)
 
 ### Fix
