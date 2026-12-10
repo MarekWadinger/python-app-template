@@ -2,6 +2,12 @@
 
 This changelog is maintained automatically by [commitizen](https://commitizen-tools.github.io/commitizen/) on version bumps.
 
+## v0.7.3 (2026-12-10)
+
+### Fix
+
+- reject Python versions below the template floor in init
+
 ## v0.7.2 (2026-12-07)
 
 ### Fix
