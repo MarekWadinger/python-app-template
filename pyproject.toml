@@ -89,14 +89,11 @@ max-positional-args = 3  # past 3, parameters are keyword-only so callers can't 
 [tool.ty.terminal]
 error-on-warning = true
 
-[tool.pytest.ini_options]
-minversion = "8.0"
-addopts = "-ra -q --strict-markers --strict-config"
+[tool.pytest]
+minversion = "9.0"
+addopts = ["-ra", "-q"]
+strict = true  # unknown markers and config keys, duplicate parametrize ids and passing xfails all fail
 testpaths = ["tests"]
-markers = [
-    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
-    "integration: marks tests as integration tests",
-]
 filterwarnings = ["error"]
 
 [tool.inline-snapshot]
@@ -108,23 +105,12 @@ format-command = "ruff format --stdin-filename {filename}"
 [tool.coverage.run]
 source = ["src"]
 branch = true
-omit = [
-    "*/tests/*",
-    "*/test_*",
-    "*/__pycache__/*",
-    "*/.*",
-]
 
 [tool.coverage.report]
 fail_under = 80
-exclude_lines = [
-    "pragma: no cover",
-    "def __repr__",
-    "if self.debug:",
-    "if settings.DEBUG",
-    "raise AssertionError",
+# Added to coverage's defaults (pragma: no cover, bare `...` bodies, if TYPE_CHECKING:)
+exclude_also = [
     "raise NotImplementedError",
-    "if 0:",
     "if __name__ == .__main__.:",
     "class .*[(, ](typing\\.)?Protocol(\\[.*\\])?\\):",
     "@(abc\\.)?abstractmethod",
