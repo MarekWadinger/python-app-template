@@ -2,6 +2,12 @@
 
 This changelog is maintained automatically by [commitizen](https://commitizen-tools.github.io/commitizen/) on version bumps.
 
+## v0.8.0 (2026-12-10)
+
+### Feat
+
+- release with a deploy key behind a main ruleset
+
 ## v0.7.3 (2026-12-10)
 
 ### Fix
