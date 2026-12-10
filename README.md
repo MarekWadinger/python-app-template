@@ -33,7 +33,7 @@ The initialization will prompt you for:
 
 - Project name (snake_case)
 - Project description
-- Python version (default: 3.12)
+- Python version (default: 3.15)
 - Author name and email
 - GitHub username
 
@@ -64,7 +64,7 @@ Your project is ready! The template includes:
 
 ## Template Features
 
-- 🐍 **Modern Python**: Uses Python 3.12+ with `uv` for fast dependency management
+- 🐍 **Modern Python**: Uses Python 3.15+ with `uv` for fast dependency management
 - 🎨 **Code Quality**: Pre-configured with ruff (lint + format), ty (type checking) and deptry (imports match declared dependencies)
 - ✅ **Runtime Validation**: Public functions validate their arguments with pydantic (`@validated`); a contract test fails on any public function without it
 - 🔒 **Security**: ruff's `S` rules check the code, pip-audit checks dependencies for known vulnerabilities
@@ -115,7 +115,7 @@ uv run python -m python_app_template.main
 
 ## 🛠 Setup
 
-Requires Python 3.12 or higher.
+Requires Python 3.15 or higher.
 
 ### From Source with UV
 
@@ -136,7 +136,7 @@ just check
 
 ### Core Functionality
 
-- **Modern Python**: Built with Python 3.12+ and modern tooling
+- **Modern Python**: Built with Python 3.15+ and modern tooling
 - **Type Safety**: Full type hints throughout the codebase, validated at runtime by pydantic (`@validated` from `_validation.py`)
 - **Testing**: Pytest-based test suite
 - **CLI-first**: Runs as an application from the command line

@@ -3,7 +3,7 @@ name = "python-project-template"
 version = "0.7.2"
 description = "A comprehensive Python project template with pre-commit, CI/CD, and automated setup"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.15"
 authors = [
     {name = "Marek Wadinger", email = "marekwadinger5506@gmail.com"},
 ]
@@ -12,8 +12,7 @@ classifiers = [
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
     "pydantic>=2.14.4",
@@ -69,7 +68,7 @@ major_version_zero = true
 
 [tool.ruff]
 line-length = 120
-target-version = "py312"
+target-version = "py315"
 
 [tool.ruff.lint]
 select = [

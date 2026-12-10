@@ -25,7 +25,7 @@ If applicable, add screenshots to help explain your problem.
 
 **Environment (please complete the following information):**
  - OS: [e.g. Ubuntu 20.04]
- - Python version: [e.g. 3.12]
+ - Python version: [e.g. 3.15]
  - Project version: [e.g. 0.1.0]
 
 **Additional context**
