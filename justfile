@@ -24,6 +24,10 @@ init:
     read -p "Project description (default: none): " PROJECT_DESC; \
     read -p "Python version (default: 3.15): " PYTHON_VER; \
     PYTHON_VER=${PYTHON_VER:-3.15}; \
+    if [[ "`printf '%s\n' 3.15 "$PYTHON_VER" | sort -V | head -n1`" != "3.15" ]]; then \
+        echo -e "\033[1;31m\033[1merror\033[0m\033[1m:\033[0m \033[1mPython version must be 3.15 or newer.\033[0m"; \
+        exit 1; \
+    fi; \
     read -p "Author name (default: none): " AUTHOR_NAME; \
     read -p "Author email (default: none): " AUTHOR_EMAIL; \
     read -p "GitHub username: " GITHUB_USER; \
