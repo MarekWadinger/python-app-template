@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  PYTHON_VERSION: "3.12"
+  PYTHON_VERSION: "3.15"
 
 jobs:
   # The pre-commit hooks are the one list of checks: ruff, ty, deptry, docs, workflows, shell.
@@ -68,9 +68,9 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.12", "3.13"]
+        python-version: ["3.15"]
     env:
-      # uv otherwise follows .python-version (3.12) and ignores the matrix interpreter
+      # uv otherwise follows .python-version and ignores the matrix interpreter
       UV_PYTHON: ${{ matrix.python-version }}
 
     steps:
@@ -94,7 +94,7 @@ jobs:
         run: just test-cov
 
       - name: Upload coverage to Codecov
-        if: matrix.python-version == '3.12'
+        if: matrix.python-version == '3.15'
         uses: codecov/codecov-action@v7
         with:
           files: ./coverage.xml

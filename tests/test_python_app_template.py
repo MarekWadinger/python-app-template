@@ -2,8 +2,8 @@
 
 import importlib
 import pkgutil
-from collections.abc import Callable, Iterator
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 from hypothesis import given
@@ -14,6 +14,9 @@ from pydantic import TypeAdapter, ValidationError
 import python_app_template
 from python_app_template._validation import ExistingFile, Fraction, NonNegative, OpenFraction
 from python_app_template.main import main
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Iterator
 
 
 def test_main_no_args_prints_greeting(capsys: pytest.CaptureFixture[str]) -> None:

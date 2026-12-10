@@ -32,8 +32,8 @@ init: ## Initialize a new project from this template
 		exit 1; \
 	fi; \
 	read -p "Project description (default: none): " PROJECT_DESC; \
-	read -p "Python version (default: 3.12): " PYTHON_VER; \
-	PYTHON_VER=$${PYTHON_VER:-3.12}; \
+	read -p "Python version (default: 3.15): " PYTHON_VER; \
+	PYTHON_VER=$${PYTHON_VER:-3.15}; \
 	read -p "Author name (default: none): " AUTHOR_NAME; \
 	read -p "Author email (default: none): " AUTHOR_EMAIL; \
 	read -p "GitHub username: " GITHUB_USER; \
