@@ -54,7 +54,11 @@ just install-hooks
 make install
 ```
 
-### 4. Start Coding
+### 4. Set Up Releases
+
+Push the project to GitHub, then run `just release-setup` once after creating the repo (or `make release-setup`; needs `gh` logged in as a repo admin). See [Releases](#-releases).
+
+### 5. Start Coding
 
 Your project is ready! The template includes:
 
@@ -81,7 +85,7 @@ Run `just --list` to see all available commands:
 
 ```bash
 make init          # Initialize new project from template (or: just init)
-just help          # Show available commands
+just help          # Show available commands (alias of just --list)
 just install       # Install project dependencies
 just dev-install   # Install development dependencies
 just install-hooks # Install pre-commit hooks
@@ -92,7 +96,8 @@ just format        # Format code
 just security      # Run security checks
 just clean         # Clean build artifacts
 just build         # Build package
-just check         # Run all checks (lint, test, security)
+just check         # Run all checks (lint, typecheck, tests, security)
+just release-setup # One-time release setup: deploy key, secret and main ruleset
 ```
 
 <!-- TEMPLATE_USAGE_END -->
@@ -131,6 +136,12 @@ uv sync
 just install-hooks
 just check
 ```
+
+### 🚀 Releases
+
+Run `just release-setup` once after creating the repo. It gives [bump.yml](.github/workflows/bump.yml) a write deploy key (the `RELEASE_DEPLOY_KEY` secret) and protects `main` with the ruleset in [.github/rulesets/main.json](.github/rulesets/main.json).
+The ruleset blocks direct pushes, force pushes and deletion of `main` for everyone: changes land through pull requests once CI passes, and an admin can merge past failing checks only as an explicit bypass on the PR.
+Only the deploy key pushes to `main` directly, so every merge still bumps the version, tags and releases automatically.
 
 ## 🔧 Features
 

@@ -4,15 +4,17 @@
 # Use bash for interactive prompts and bashisms
 set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
 
+# List the recipes, grouped
 default:
     @just --list
 
-help:
-    @just --list
+alias help := default
 
 # >>> TEMPLATE INIT >>>
 # This whole block is removed automatically after init runs (from just or make).
 
+# Initialize a new project from this template (asks for its name, author and GitHub user)
+[group('setup')]
 init:
     @echo "🚀 Initializing Python project from template..."
     @echo ""
@@ -131,53 +133,86 @@ init:
 
 # <<< TEMPLATE INIT <<<
 
+# Install the project's dependencies
+[group('setup')]
 install:
     @echo "📦 Installing project dependencies..."
     uv sync
 
+# Install the development dependencies (every dependency group)
+[group('setup')]
 dev-install:
     @echo "🛠️  Installing development dependencies..."
     uv sync
 
+# Install the pre-commit, commit-msg and pre-push hooks
+[group('setup')]
 install-hooks:
     @echo "🪝 Installing pre-commit hooks..."
     uv run pre-commit install
 
 # New branch from origin/main in its own worktree (../<repo>.worktrees/<name>), for parallel sessions
+[group('dev')]
 worktree name:
+    @echo "🌳 Creating worktree for branch {{ name }}..."
     git fetch -q origin
     root="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"; \
     dir="$root.worktrees/{{ replace(name, '/', '-') }}"; \
     git worktree add -b {{ name }} "$dir" origin/main && cd "$dir" && uv sync && \
     echo "Ready: cd $dir   (remove later: git worktree remove <path>)"
 
+# Run the tests
+[group('quality')]
 test:
     @echo "🧪 Running tests..."
     uv run pytest
 
+# Run the tests with a coverage report (terminal, HTML and XML)
+[group('quality')]
 test-cov:
     @echo "🧪 Running tests with coverage..."
     uv run pytest --cov=src --cov-report=term --cov-report=html --cov-report=xml
 
+# Check lint, formatting and declared dependencies (ruff, deptry); changes nothing
+[group('quality')]
 lint:
     @echo "🔍 Running linting..."
     uv run ruff check .
     uv run ruff format --check .
     uv run deptry .
 
+# Type-check with ty
+[group('quality')]
 typecheck:
     @echo "🔎 Running type checks..."
     uv run ty check .
 
+# Format the code and apply ruff's safe fixes
+[group('dev')]
 format:
     @echo "🎨 Formatting code..."
     uv run ruff format .
     uv run ruff check --fix .
 
+# Audit dependencies for known vulnerabilities (code security is ruff's S rules)
+[group('quality')]
 security:
     @echo "🔒 Running security checks..."
     uv run pip-audit --skip-editable
 
+alias validate := check
+
+# Run every check: lint, typecheck, tests with coverage, security
+[group('quality')]
+check:
+    @echo "✅ Running all checks..."
+    just lint
+    just typecheck
+    just test-cov
+    just security
+
+# Remove build artifacts and caches
+[group('build')]
 clean:
     @echo "🧹 Cleaning build artifacts..."
     rm -rf build/
@@ -192,22 +227,26 @@ clean:
     find . -type d -name __pycache__ -delete
     find . -type f -name "*.pyc" -delete
 
+# Build the sdist and wheel into dist/
+[group('build')]
 build:
     @echo "🏗️  Building package..."
     uv build
 
+# Bump the version, update CHANGELOG.md and tag locally (CI does this on every merge to main)
+[group('release')]
 bump:
     @echo "🔼 Bumping version..."
     uv run cz bump
 
+# Preview the changelog for the next version (dry run)
+[group('release')]
 changelog:
     @echo "📜 Generating changelog (dry run)..."
     uv run cz changelog --dry-run
 
-alias validate := check
-
-check:
-    just lint
-    just typecheck
-    just test-cov
-    just security
+# One-time, after creating the repo: release deploy key, secret and the main ruleset (needs repo admin)
+[group('release')]
+release-setup:
+    @echo "🔑 Setting up automatic releases..."
+    scripts/release-setup.sh

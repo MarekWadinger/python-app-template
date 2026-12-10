@@ -5,16 +5,20 @@ on:
 jobs:
   bump:
     runs-on: ubuntu-latest
-    # Skip the commit the bump itself creates, and skip if nothing bumpable landed.
+    # The bump commit triggers this workflow again (CI also runs on it, which is fine); skip it here.
+    # With nothing bumpable, commitizen reports the unchanged version, so push and publish skip.
     if: ${{ !startsWith(github.event.head_commit.message, 'bump:') }}
     permissions:
       contents: write
     outputs:
-      version: ${{ steps.cz.outputs.version }}
+      version: ${{ steps.cz.outputs.version != steps.cz.outputs.previous_version && steps.cz.outputs.version || '' }}
     steps:
+      # The ruleset on main blocks pushes from GITHUB_TOKEN; its deploy-key bypass lets this
+      # workflow push the bump commit and tag. `just release-setup` creates the key and secret.
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0  # commitizen needs full history + tags to compute the bump
+          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
       # A fresh "Use this template" copy still carries the template's own
       # version until `make init` runs; bumping then would tag template state.
       # init deletes the README template-usage section, so its marker is a
@@ -28,13 +32,27 @@ jobs:
           else
             echo "initialized=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Require the release deploy key
+        if: ${{ steps.guard.outputs.initialized == 'true' }}
+        env:
+          RELEASE_DEPLOY_KEY: ${{ secrets.RELEASE_DEPLOY_KEY }}
+        run: |
+          if [ -z "$RELEASE_DEPLOY_KEY" ]; then
+            echo "::error::The RELEASE_DEPLOY_KEY secret is missing, so the bump cannot be pushed to main. Run 'just release-setup' once (needs repo admin)."
+            exit 1
+          fi
       - name: Bump version, update CHANGELOG.md, create tag
         id: cz
         if: ${{ steps.guard.outputs.initialized == 'true' }}
         uses: commitizen-tools/commitizen-action@0.27.1
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          push: false  # the action pushes over HTTPS with the token, which the ruleset rejects
           changelog_increment_filename: release-body.md
+      # Name the tag: commitizen tags are lightweight by default, and --follow-tags skips those.
+      - name: Push bump commit and tag over SSH
+        if: ${{ steps.guard.outputs.initialized == 'true' && steps.cz.outputs.version != steps.cz.outputs.previous_version }}
+        run: git push origin HEAD:main "v${{ steps.cz.outputs.version }}"
       - name: Create GitHub release
         if: ${{ steps.guard.outputs.initialized == 'true' && steps.cz.outputs.version != '' }}
         env:
@@ -47,8 +65,9 @@ jobs:
             gh release create "$tag" --title "$tag" --notes-file release-body.md
           fi
 
-  # Publish to PyPI via trusted publishing. Runs in the same workflow as the
-  # bump because tags pushed with GITHUB_TOKEN do not trigger other workflows.
+  # Publish to PyPI via trusted publishing. Tags pushed with the deploy key do
+  # trigger other workflows; publishing lives here so it runs only after a
+  # successful bump, and the PyPI trusted publisher names this file.
   #
   # Opt-in: set the repository variable ENABLE_PYPI_PUBLISH to "true" and
   # configure a trusted publisher on PyPI for this repo (workflow: bump.yml,

@@ -8,7 +8,7 @@ SHELL := /bin/bash
 .DEFAULT_GOAL := help
 
 .PHONY: help install lint format typecheck test test-cov security validate \
-        bump pre-commit build clean worktree
+        bump pre-commit build clean worktree release-setup
 
 # Main checkout, also when make runs inside a linked worktree
 REPO_ROOT := $(patsubst %/.git,%,$(shell git rev-parse --path-format=absolute --git-common-dir 2>/dev/null))
@@ -198,6 +198,9 @@ build: ## Build the package
 
 bump: ## Bump version and update changelog with commitizen
 	uv run cz bump
+
+release-setup: ## One-time, after creating the repo: release deploy key, secret and the main ruleset
+	scripts/release-setup.sh
 
 # ─── Cleanup ──────────────────────────────────────────────
 
