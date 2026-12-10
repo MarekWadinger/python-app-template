@@ -244,3 +244,9 @@ bump:
 changelog:
     @echo "📜 Generating changelog (dry run)..."
     uv run cz changelog --dry-run
+
+# One-time, after creating the repo: release deploy key, secret and the main ruleset (needs repo admin)
+[group('release')]
+release-setup:
+    @echo "🔑 Setting up automatic releases..."
+    scripts/release-setup.sh
