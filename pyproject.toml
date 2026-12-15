@@ -32,11 +32,11 @@ dev = [
 ]
 lint = [
     "deptry>=0.25.1",
-    "ty>=1.2.0",
+    "ty>=1.4.0",
 ]
 test = [
-    "hypothesis>=6.170.29",
-    "inline-snapshot>=0.37.0",
+    "hypothesis>=6.173.2",
+    "inline-snapshot>=0.37.1",
     "pytest>=9.2.0",
     "pytest-cov>=4.0.0",
 ]
@@ -44,7 +44,7 @@ security = [
     "pip-audit>=2.7.0",
 ]
 format = [
-    "ruff>=0.17.6",
+    "ruff>=0.17.7",
 ]
 
 [project.urls]
