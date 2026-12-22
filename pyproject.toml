@@ -27,16 +27,16 @@ packages = ["src/python_app_template"]
 
 [dependency-groups]
 dev = [
-    "commitizen>=4.20.1",
+    "commitizen>=4.20.2",
     "pre-commit>=4.0",
 ]
 lint = [
     "deptry>=0.25.1",
-    "ty>=1.4.0",
+    "ty>=1.5.0",
 ]
 test = [
-    "hypothesis>=6.173.2",
-    "inline-snapshot>=0.37.1",
+    "hypothesis>=6.177.1",
+    "inline-snapshot>=0.38.0",
     "pytest>=9.2.0",
     "pytest-cov>=4.0.0",
 ]
@@ -44,7 +44,7 @@ security = [
     "pip-audit>=2.7.0",
 ]
 format = [
-    "ruff>=0.17.7",
+    "ruff>=0.17.8",
 ]
 
 [project.urls]
