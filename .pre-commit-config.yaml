@@ -108,7 +108,7 @@ repos:
   # Shell scripts
   # ---------------------------------------------------------------------------
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.11.0.1
+    rev: v0.12.0.1
     hooks:
       - id: shellcheck
   # ---------------------------------------------------------------------------
@@ -142,7 +142,7 @@ repos:
   # Commit message
   # ---------------------------------------------------------------------------
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.20.1
+    rev: v4.20.2
     hooks:
       - id: commitizen
         stages: [commit-msg]
@@ -150,7 +150,7 @@ repos:
   # Lockfile sync
   # ---------------------------------------------------------------------------
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.15
+    rev: 0.14.0
     hooks:
       - id: uv-sync
         args: [--frozen]
