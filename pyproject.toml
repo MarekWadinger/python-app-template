@@ -27,7 +27,7 @@ packages = ["src/python_app_template"]
 
 [dependency-groups]
 dev = [
-    "commitizen>=4.20.2",
+    "commitizen>=4.21.1",
     "pre-commit>=4.0",
 ]
 lint = [
@@ -35,7 +35,7 @@ lint = [
     "ty>=1.5.0",
 ]
 test = [
-    "hypothesis>=6.177.1",
+    "hypothesis>=6.179.0",
     "inline-snapshot>=0.38.0",
     "pytest>=9.2.0",
     "pytest-cov>=4.0.0",
